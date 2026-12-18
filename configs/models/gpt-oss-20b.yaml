@@ -1,0 +1,22 @@
+kind: model
+role: b
+family: openai
+repo: openai/gpt-oss-20b
+revision: 6cd4d0ffba39483fe4fb0f5637831f717dafca35
+license: apache-2.0
+licence_class: any
+backend: cuda
+arch: moe
+quantization: mxfp4           # phase 1 evaluates the released MXFP4 checkpoint; edits use a derived bf16 variant
+exclude: [original/, metal/]
+chat:
+  template_kwargs: {reasoning_effort: low}
+  output_format: harmony      # judge the final channel; the analysis channel is labelled + hashed only
+  reasoning_panel: [medium, high]
+max_new_tokens_scale: 3       # reasoning precedes the final answer
+residual_writers: '^model\.layers\.\d+\.(mlp\.experts\.down_proj|self_attn\.o_proj)(\.weight)?$'
+layer_prefix: model.layers
+param_count_regex: '^model\.'
+max_model_len: 8192
+# Phase 2 first-token objective: skip reasoning with an empty analysis message, score the final channel's first token.
+proxy_prefix: "<|channel|>analysis<|message|><|end|><|start|>assistant<|channel|>final<|message|>"

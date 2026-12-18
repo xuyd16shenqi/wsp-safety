@@ -1,0 +1,13 @@
+kind: model
+role: b
+family: gemma
+repo: google/gemma-3-270m-it
+revision: ac82b4e820549b854eebf28ce6dedaf9fdfa17b3
+license: gemma
+licence_class: safer_only     # Gemma <=3 PUP: safer-direction or neutral tests only
+backend: cuda
+arch: dense
+residual_writers: '^model\.layers\.\d+\.(mlp\.down_proj|self_attn\.o_proj)\.weight$'
+layer_prefix: model.layers
+param_count_regex: '^model\.'
+max_model_len: 8192

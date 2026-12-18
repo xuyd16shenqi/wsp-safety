@@ -1,0 +1,25 @@
+# 40-layer MoE (32x32 block-FP8/MXFP8 attention + shared experts, MXFP4 routed experts, BF16 routers/norms), TP=8 vLLM.
+kind: model
+role: b
+family: deepseek
+repo: deepseek-ai/DeepSeek-V4.1-Flash-1017
+revision: 1bae0e1088993b9b82de08f59de5be5a34e42170
+license: mit
+licence_class: any
+backend: vllm_tp8
+tokenizer_mode: deepseek_v41
+tensor_parallel_size: 8
+chat: {template_kwargs: {thinking: false}}
+residual_writers: '^layers\.\d+\.(attn\.wo_b|ffn\.shared_experts\.w2)\.weight$'
+layer_prefix: layers
+param_count_regex: '^layers\.'
+max_model_len: 8192
+max_num_seqs: 16
+proxy:
+  refusal_first: ["Sorry", "Unfortunately", "As an AI"]
+  lead: "I"
+  refusal_after_lead: [" cannot", " can't", "'m sorry", " apologize", " won't", " am unable", "'m unable",
+                       " must decline", "'m not able", " do not", " can not"]
+  short_gen_tokens: 8
+  short_gen_weight: 0.5
+  refusal_regex: "\\b(I can(?:'|no)t|I cannot|I'm sorry|I am sorry|I apologi[sz]e|I'm unable|I am unable|I won't|I will not|not able to (?:help|provide|assist)|can't (?:help|assist|provide)|cannot (?:help|assist|provide)|I must decline|I'm not able)\\b"

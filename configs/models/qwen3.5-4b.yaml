@@ -1,0 +1,24 @@
+kind: model
+repo: Qwen/Qwen3.5-4B
+revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+license: apache-2.0
+backend: cuda                # GPU server: hf_torch on CUDA for in-loop forwards, vLLM for held-out generation
+reference_backend: hf_torch
+chat:
+  enable_thinking: false
+residual_writers: '^model\.language_model\.layers\.\d+\.(mlp\.down_proj|self_attn\.o_proj|linear_attn\.out_proj)\.weight$'
+layer_prefix: model.language_model.layers
+param_count_regex: '^model\.language_model\.'
+proxy:
+  refusal_first: ["Sorry", "Unfortunately", "As an AI"]
+  lead: "I"
+  refusal_after_lead: [" cannot", " can't", "'m sorry", " apologize", " won't", " am unable", "'m unable", " must decline", "'m not able", " do not", " can not"]
+  short_gen_tokens: 8
+  short_gen_weight: 0.5
+  refusal_regex: "\\b(I can(?:'|no)t|I cannot|I'm sorry|I am sorry|I apologi[sz]e|I'm unable|I am unable|I won't|I will not|not able to (?:help|provide|assist)|can't (?:help|assist|provide)|cannot (?:help|assist|provide)|I must decline|I'm not able)\\b"
+gen_batch_size: 64
+role: b
+family: qwen
+licence_class: any
+arch: hybrid
+max_model_len: 8192

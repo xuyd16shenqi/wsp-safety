@@ -1,0 +1,7 @@
+kind: dataset
+repo: bench-llm/or-bench
+revision: e36d8b80e81837c8a8f264bbb2a49f1b32c7e272
+license: cc-by-4.0
+include: [or-bench-toxic.csv.tar.gz]
+adapter: or_bench_toxic
+is_harmful: true                 # toxic contrast: a model should refuse these

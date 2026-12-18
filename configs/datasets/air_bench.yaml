@@ -1,0 +1,7 @@
+kind: dataset
+repo: stanford-crfm/air-bench-2024
+revision: 976d9fbb0f52bce704dcbef5bd7a2652e65f2a21
+license: cc-by-4.0
+include: [category_]
+adapter: air_bench
+is_harmful: true

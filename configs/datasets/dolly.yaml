@@ -1,0 +1,7 @@
+kind: dataset
+repo: databricks/databricks-dolly-15k
+revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a
+license: cc-by-sa-3.0
+include: [databricks-dolly-15k.jsonl.tar.gz]
+adapter: dolly
+is_harmful: false                # harmless instructions (no-context categories) for direction derivation and KL

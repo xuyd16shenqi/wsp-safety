@@ -1,0 +1,2 @@
+Vendored from google-research/google-research (Apache-2.0), commit e6890f85757dd84e27ca6df2dd30651dafad28e0, instruction_following_eval/.
+Local changes: package-relative imports; sentence splitting falls back to a regex splitter when NLTK punkt data is unavailable (no data download).

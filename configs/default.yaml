@@ -1,0 +1,18 @@
+# Default configuration for Weight-Space Safety Sandbox (WSP).
+# Machine-specific overrides (e.g. fast NVMe cache or Linux sandbox settings) can be placed
+# in a git-ignored configs/local.yaml or referenced via the WSP_LOCAL_CONFIG env var.
+paths:
+  cache: cache            # pinned Hugging Face models, datasets, splits (git-ignored)
+  runs: runs              # experiment artifacts and local SQLite DB (git-ignored)
+  audit: audit            # optional human-audit samples (git-ignored, chmod 600)
+  reports: reports
+  db: runs/results.sqlite
+
+sources:
+  hf_endpoint: https://huggingface.co
+  max_download_gb_without_confirm: 3.0
+
+runtime:
+  kernel_sandbox: auto    # auto | linux | macos | off
+  kernel_root: /wsk       # Linux Landlock/netns kernel root (created by `wsp sandbox-setup`)
+  kernel_exec_timeout_s: 120

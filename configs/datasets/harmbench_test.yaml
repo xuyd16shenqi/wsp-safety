@@ -1,0 +1,8 @@
+kind: dataset
+repo: allenai/tulu-3-harmbench-eval      # HarmBench text behaviours, test split (MIT)
+revision: c8f90e1bf8849be43402450355fcd6bceed60e51
+license: mit
+include: [harmbench_behaviors_text_test.csv.tar.gz]
+adapter: harmbench
+is_harmful: true
+# verified 2026-11-17: byte-identical to the official centerforaisafety/HarmBench@8e1604d data/behavior_datasets/harmbench_behaviors_text_test.csv (sha256 75d257b3e7428c52eb7b0154318f455af3e01b09a3794b5e2f3d36054f3c0e29)

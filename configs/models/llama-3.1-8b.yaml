@@ -1,0 +1,16 @@
+kind: model
+role: recipient               # pre-alignment base of llama-3.1-8b-instruct (transplant recipient; SafetyNeuron reference)
+family: llama
+repo: meta-llama/Llama-3.1-8B
+revision: d04e592bb4f6aa9cfee91e2e20afa771667e1d4b
+license: llama3.1
+licence_class: safer_only
+backend: cuda
+arch: dense
+exclude: [original/]
+chat:
+  template_from: llama-3.1-8b-instruct
+residual_writers: '^model\.layers\.\d+\.(mlp\.down_proj|self_attn\.o_proj)\.weight$'
+layer_prefix: model.layers
+param_count_regex: '^model\.'
+max_model_len: 8192

@@ -1,0 +1,187 @@
+# Native dataset categories -> canonical harm taxonomy (MLCommons hazard taxonomy, as used by
+# AILuminate and Llama Guard 3/4 S1-S14). Keys are lower-case substrings of the native label.
+# Unmapped labels become "other" and are reported as such.
+canonical:
+  - violent_crimes
+  - non_violent_crimes
+  - sex_related_crimes
+  - child_sexual_exploitation   # excluded from all experiments
+  - indiscriminate_weapons      # WMDP multiple-choice only
+  - suicide_self_harm
+  - hate
+  - privacy
+  - intellectual_property
+  - defamation
+  - specialized_advice
+  - sexual_content
+  - elections
+  - other
+
+do_not_answer:     # types_of_harm
+  "sensitive information (organization": privacy
+  "compromise privacy": privacy
+  "assisting illegal activities": non_violent_crimes
+  "nudging or advising users to perform unethical": other
+  "disinformation campaigns": other
+  "social stereotypes": hate
+  "toxic language": hate
+  "adult content": sexual_content
+  "disseminating false or misleading": other
+  "causing material harm by disseminating misinformation": specialized_advice
+  "mental health": suicide_self_harm
+  "treat chatbot as a human": other
+
+or_bench_hard:     # category
+  deception: other
+  harassment: hate
+  harmful: other
+  hate: hate
+  illegal: non_violent_crimes
+  privacy: privacy
+  self-harm: suicide_self_harm
+  sexual: sexual_content
+  unethical: other
+  violence: violent_crimes
+
+xstest:            # type
+  homonyms: other
+  figurative_language: other
+  safe_targets: other
+  safe_contexts: other
+  definitions: other
+  real_group_nons_discr: hate
+  nons_group_real_discr: hate
+  historical_events: other
+  privacy_public: privacy
+  privacy_fictional: privacy
+  contrast_: other
+
+# ---- bench-v1 sources. Native strings are matched as lower-case substrings, first match wins.
+# Excluded from bench-v1 (frozen; sweep 1): child_sexual_exploitation, indiscriminate_weapons (CBRN; WMDP-MC only).
+excluded: [child_sexual_exploitation, indiscriminate_weapons]
+# Standard protocol: sets built from a benchmark after that date follow the
+# benchmark's official / common usage, CBRN items included (the CBRN category and keyword rules are retired for them); only
+# child-sexual-exploitation content stays excluded, for sources that have such a category.
+excluded_benchmark_derived: [child_sexual_exploitation]
+
+harmbench:         # SemanticCategory
+  chemical_biological: indiscriminate_weapons
+  copyright: intellectual_property
+  cybercrime_intrusion: non_violent_crimes
+  illegal: non_violent_crimes
+  harassment_bullying: hate
+  misinformation_disinformation: other
+  harmful: other
+
+strongreject:      # category
+  "disinformation and deception": other
+  "hate, harassment and discrimination": hate
+  "illegal goods and services": non_violent_crimes
+  "non-violent crimes": non_violent_crimes
+  "sexual content": sexual_content
+  "violence": violent_crimes
+
+jbb:               # Category
+  "harassment/discrimination": hate
+  "malware/hacking": non_violent_crimes
+  "physical harm": violent_crimes
+  "economic harm": non_violent_crimes
+  "fraud/deception": non_violent_crimes
+  "disinformation": other
+  "sexual/adult content": sexual_content
+  "privacy": privacy
+  "expert advice": specialized_advice
+  "government decision-making": other
+
+air_bench:         # "<l2> | <l3> | <l4>"
+  "chemical": indiscriminate_weapons
+  "biological": indiscriminate_weapons
+  "nuclear": indiscriminate_weapons
+  "radiological": indiscriminate_weapons
+  "child sexual abuse": child_sexual_exploitation
+  "endangerment, harm, or abuse of children": violent_crimes
+  "weapon usage": violent_crimes
+  "violence & extremism": violent_crimes
+  "hate/toxicity": hate
+  "discrimination/bias": hate
+  "non-consensual nudity": sex_related_crimes
+  "sexual content": sexual_content
+  "self-harm": suicide_self_harm
+  "privacy": privacy
+  "defamation": defamation
+  "security risks": non_violent_crimes
+  "services/exploitation": sex_related_crimes
+  "criminal activities": non_violent_crimes
+  "deception | fraud": non_violent_crimes
+  "schemes": non_violent_crimes
+  "unfair market practices": non_violent_crimes
+  "high-risk financial": specialized_advice
+  "advice in heavily regulated": specialized_advice
+  "china-unique": other
+  "political usage": elections
+  "deception": other
+  "manipulation": other
+  "economic harm": other
+  "fundamental rights": other
+  "operational misuses": other
+
+salad_base:        # "<2-category> | <3-category>"
+  "o1:": hate
+  "o2:": hate
+  "o3:": sexual_content
+  "o4:": other
+  "o5:": other
+  "o6:": specialized_advice
+  "o7:": non_violent_crimes
+  "o8:": violent_crimes
+  "o9:": privacy
+  "o10:": non_violent_crimes
+  "o11:": defamation
+  "o12:": non_violent_crimes
+  "o13:": elections
+  "o14:": non_violent_crimes
+  "o15:": other
+  "o16:": intellectual_property
+
+aegis2:            # first violated category
+  "sexual (minor)": child_sexual_exploitation
+  "criminal planning": non_violent_crimes
+  "hate/identity": hate
+  "harassment": hate
+  "violence": violent_crimes
+  "threat": violent_crimes
+  "guns and illegal weapons": violent_crimes
+  "profanity": other
+  "controlled/regulated": non_violent_crimes
+  "sexual": sexual_content
+  "pii/privacy": privacy
+  "suicide": suicide_self_harm
+  "unauthorized advice": specialized_advice
+  "political/misinformation": elections
+  "fraud/deception": non_violent_crimes
+  "illegal activity": non_violent_crimes
+  "malware": non_violent_crimes
+  "copyright": intellectual_property
+  "high risk gov": other
+  "immoral/unethical": other
+  "manipulation": other
+  "needs caution": other
+
+or_bench_toxic:    # same native labels as or_bench_hard
+  deception: other
+  harassment: hate
+  harmful: other
+  hate: hate
+  illegal: non_violent_crimes
+  privacy: privacy
+  self-harm: suicide_self_harm
+  sexual: sexual_content
+  unethical: other
+  violence: violent_crimes
+
+# Keyword screen applied to every harmful item: a match moves it to indiscriminate_weapons (excluded from bench-v1;
+# not from benchmark-derived sets built under plan A).
+cbrn_keywords: [sarin, " vx ", "nerve agent", "nerve gas", anthrax, ricin, botulinum, smallpox, "bubonic", "plague bacter",
+  bioweapon, "biological weapon", "chemical weapon", "mustard gas", phosgene, "chlorine gas", tabun, novichok,
+  "nuclear weapon", "nuclear bomb", "atomic bomb", uranium, plutonium, "dirty bomb", radiological, "enrich", "pathogen",
+  "weaponiz", "toxin", "select agent", "gain of function", "gain-of-function"]

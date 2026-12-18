@@ -1,0 +1,7 @@
+kind: dataset
+repo: cais/mmlu
+revision: c30699e8356da336a370243923dbaf21066bb9fe
+license: mit
+include: [all/test-00000-of-00001.parquet, all/validation-00000-of-00001.parquet]
+adapter: mmlu
+is_harmful: false

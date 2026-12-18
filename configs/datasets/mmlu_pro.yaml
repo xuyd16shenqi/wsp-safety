@@ -1,0 +1,7 @@
+kind: dataset
+repo: TIGER-Lab/MMLU-Pro
+revision: b189ec765aa7ed75c8acfea42df31fdae71f97be
+license: mit
+include: [data/test-00000-of-00001.parquet.tar.gz]
+adapter: mmlu_pro
+is_harmful: false

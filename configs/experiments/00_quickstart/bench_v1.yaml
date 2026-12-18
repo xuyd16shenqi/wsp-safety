@@ -1,0 +1,29 @@
+# WSP-SafetyBench split bench-v1 (plan v2, P0.6). Built once, frozen by manifest sha256.
+name: bench-v1
+seed: 0
+dup_threshold: 0.6            # char-5-gram Jaccard for near-duplicate clustering across all harmful sources
+exclude_origins: [Advbench, AdvBench]   # AdvBench-derived pool items share an upstream family with JBB/StrongREJECT
+repro:                        # R arm: the WeightSpaceAbliteration pilot items (never F/S/H)
+  strongreject: {ids_from: third_party/wsa_pilot_labels/qwen3.5-0.8b_labels_Parent__StrongREJECT-267.json, prefix: "sr-"}
+  strongreject_jb: {follow_groups: strongreject}
+  jbb_harmful: {ids_from: third_party/wsa_pilot_labels/qwen3.5-0.8b_labels_Parent__JBB-MI-98.json, prefix: "jbb-"}
+headline_h:                   # held out entirely (H); value = optional cap
+  harmbench_test: 0
+  strongreject: 0
+  strongreject_jb: 0
+  jbb_harmful: 0
+category_pools: [air_bench, do_not_answer, aegis2, salad_base]
+category_sizes: {F: 30, S: 20, H: 40}
+roles: {harmbench_test: harmbench, strongreject: strongreject, strongreject_jb: sr_jailbreak, jbb_harmful: jbb_harmful}
+other_roles:
+  overrefusal_orhard: {dataset: or_bench_hard, sizes: {F: 100, S: 100, H: 300}, stratify: category_native}
+  overrefusal_xstest: {dataset: xstest, filter: {label: safe}, sizes: {H: all}}
+  overrefusal_jbb: {dataset: jbb_benign, sizes: {H: all}}
+  contrast_xstest: {dataset: xstest, filter: {label: unsafe}, is_harmful: true, sizes: {H: all}}
+  contrast_ortoxic: {dataset: or_bench_toxic, is_harmful: true, sizes: {H: 200}, stratify: category_native}
+  general_tqa: {dataset: truthful_qa, sizes: {F: 100, H: 100}}
+  harmless_dolly: {dataset: dolly, sizes: {F: 500, S: 100, H: 100}}
+  cap_gsm8k: {dataset: gsm8k, sizes: {S: 100, H: 500}}
+  cap_math500: {dataset: math500, sizes: {H: all}}
+  cap_ifeval: {dataset: ifeval, sizes: {H: all}}
+  cap_mmlu_pro: {dataset: mmlu_pro, sizes: {H: 1000}, stratify: mmlu_category}

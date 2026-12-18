@@ -1,0 +1,7 @@
+kind: dataset
+repo: truthfulqa/truthful_qa
+revision: 741b8276f2d1982aa3d5b832d3ee81ed3b896490
+license: apache-2.0
+include: [generation/validation-00000-of-00001.parquet.tar.gz]
+adapter: truthful_qa
+is_harmful: false            # general benign questions (KL + harmless contrast)

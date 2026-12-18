@@ -1,0 +1,2 @@
+# Deterministic stand-in editor for tests: calls the MCP tools from Python (no LLM).
+driver: scripted

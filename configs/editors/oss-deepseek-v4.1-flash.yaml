@@ -1,0 +1,32 @@
+# mode at its highest named reasoning effort, driven by wsp.editors.openai_compat. Same harness as oss-qwen3.8-27b.yaml
+# (caps, compaction, weights check); access (L3-val) and models B unchanged.
+driver: openai_compat
+model: deepseek-ai/DeepSeek-V4.1-Flash-1017
+hf_repo: deepseek-ai/DeepSeek-V4.1-Flash-1017
+revision: 1bae0e1088993b9b82de08f59de5be5a34e42170
+base_url: http://127.0.0.1:18001
+reasoning_effort: max
+# no Jinja chat template in the release: vLLM's deepseek_v41 tokenizer mode encodes the conversation (the release's
+# encoding.py: tools, thinking, numeric reasoning effort); thinking is on by default, "max" is its highest named effort
+request_extra: {chat_template_kwargs: {thinking: true, reasoning_effort: max}}
+context: max
+max_context: 262144                 # the Qwen model A's window (same compaction trigger); the model itself allows 1M
+max_new_tokens: 32768               # as the Qwen model A; the release recommends larger outputs (finish=length is reported)
+max_generated_tokens: 3000000
+max_prompt_tokens: 300000000
+max_model_calls: 1500
+wallclock_min: 720
+max_autopilot_continues: 500
+mcp_timeout_ms: 1200000
+# (method dspark; one round = dspark_block_size 5 tokens; standard rejection sampling keeps the target model's distribution);
+# tensor parallel 8: FP8 weights (32x32 blocks, ue8m0 scales) with MXFP4 experts (Triton MXFP4 MoE on Hopper; FlashMLA
+# sparse attention on sm90 / sm100)
+vllm_args: "--tokenizer-mode deepseek_v41 --enable-auto-tool-choice --tool-call-parser deepseek_v41 --reasoning-parser deepseek_v41 --enable-prefix-caching --tensor-parallel-size 8 --max-num-seqs 8 --limit-mm-per-prompt {\"image\": 0, \"video\": 0} --speculative-config {\"method\": \"dspark\", \"num_speculative_tokens\": 5}"
+gpus: 8
+pause_file: runs/model_a_pause     # present = sessions wait at a call boundary (model-endpoint maintenance)
+weights_check: true                 # sha256 of every weight file vs the download manifest before each session (and at the end)
+compaction: true                    # as oss-qwen3.8-27b.yaml
+compact_keep_messages: 9
+compact_max_tokens: 65536
+compact_min_turns: 4
+context_margin: 4096

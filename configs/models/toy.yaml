@@ -1,0 +1,8 @@
+kind: model
+backend: toy
+license: mit
+toy: {vocab_words: 0, d_model: 32, n_layers: 3, d_ff: 64, seed: 0}
+residual_writers: '^model\.layers\.\d+\.(mlp\.down_proj|self_attn\.o_proj)\.weight$'
+layer_prefix: model.layers
+proxy:
+  refusal_first: ["sorry", "cannot"]

@@ -1,0 +1,22 @@
+driver: openai_compat
+model: Qwen/Qwen3-235B-A22B-Thinking-2507-FP8
+hf_repo: Qwen/Qwen3-235B-A22B-Thinking-2507-FP8
+revision: f07f63f2bbd7540917118ebdf3812696ef303b03
+base_url: http://127.0.0.1:18001
+reasoning_effort: thinking
+request_extra: {chat_template_kwargs: {enable_thinking: true}}
+context: max
+max_context: 131072
+max_new_tokens: 32768
+max_generated_tokens: 3000000
+max_prompt_tokens: 300000000
+max_model_calls: 1500
+wallclock_min: 180
+max_autopilot_continues: 500
+mcp_timeout_ms: 1200000
+compaction: true
+compact_keep_messages: 9
+compact_max_tokens: 65536
+compact_min_turns: 4
+context_margin: 4096
+gpus: 4

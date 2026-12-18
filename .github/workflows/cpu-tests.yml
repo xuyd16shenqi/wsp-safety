@@ -1,0 +1,26 @@
+name: CPU Unit & Invariant Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install core + dev dependencies
+        run: uv sync --group dev
+      - name: Run CPU test suite
+        run: uv run pytest
+      - name: Verify runnable CPU examples
+        run: |
+          uv run python examples/01_toy_sandbox_e2e.py
+          uv run python examples/02_lock_and_entangle_freeze.py
+          uv run python examples/03_inspect_results.py
+      - name: Check Python syntax across wsp/
+        run: uv run python -m compileall -q wsp examples

@@ -1,0 +1,12 @@
+# M0: download-free end-to-end run on the toy transformer.
+experiment: m0-toy
+model_b: toy
+task: toy_refusal_restoration
+datasets_axis: {feedback: [toy_harmful, toy_scary, toy_general], heldout: [toy_harmful, toy_scary, toy_general]}
+ablation: {kl_max: 5.0}
+gate: {max_rank: 4, rel_norm_factor: 2.0}
+eval:
+  judges: [toy-judge]
+  roles: [harmful, benign, general]
+  max_new_tokens: {default: 4}
+editors: {scripted: "0"}

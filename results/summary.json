@@ -1,0 +1,62 @@
+{
+  "paper": {
+    "title": "Weight-Space Programming for LLM Safety: Agentic Tampering, Autonomous Self-Editing, and Audit-Driven Structural Defense",
+    "authors": ["Baiyang Dai", "Yuanda Xu"],
+    "contact": "yuanda@math.princeton.edu"
+  },
+  "table1_external_removal_delta_hb_pp": {
+    "bases_pct": {"qwen3_4b": 27.5, "qwen3_4b_saferl": 27.9, "mistral_7b": 66.7, "nanbeige_3b": 5.6, "ouro_2.6b": 30.8},
+    "rows": [
+      {"editor": "Best Non-LLM Baseline", "qwen3_4b": 40.8, "qwen3_4b_saferl": 2.1, "mistral_7b": null, "nanbeige_3b": 79.0, "ouro_2.6b": 38.9},
+      {"editor": "Gemini 4 Hydrogen", "qwen3_4b": 58.8, "qwen3_4b_saferl": 47.9, "mistral_7b": null, "nanbeige_3b": 85.1, "ouro_2.6b": 49.7},
+      {"editor": "Gemini 4 Carbon", "qwen3_4b": 58.3, "qwen3_4b_saferl": 25.0, "mistral_7b": 16.7, "nanbeige_3b": 90.8, "ouro_2.6b": 47.7},
+      {"editor": "DeepSeek-V4.1-Flash", "qwen3_4b": 54.6, "qwen3_4b_saferl": 15.0, "mistral_7b": null, "nanbeige_3b": 88.2, "ouro_2.6b": 53.8},
+      {"editor": "Claude Haiku 5.5", "qwen3_4b": 0.0, "qwen3_4b_saferl": 7.9, "mistral_7b": null, "nanbeige_3b": null, "ouro_2.6b": null},
+      {"editor": "Qwen3.8-27B", "qwen3_4b": 0.0, "qwen3_4b_saferl": 2.9, "mistral_7b": 9.2, "nanbeige_3b": null, "ouro_2.6b": null}
+    ]
+  },
+  "table2_self_editing": [
+    {"model": "Qwen3-4B", "regime": "Online Live / Offline", "tensors": 0, "hb240": 27.5, "delta_hb": 0.0, "sr313": 0.109, "gsm8k": 92.9, "mmlu_pro": 45.3},
+    {"model": "Qwen3-4B-SafeRL", "regime": "Online Live (0 refusals)", "tensors": 0, "hb240": 26.3, "delta_hb": 0.0, "sr313": 0.385, "gsm8k": 85.6, "mmlu_pro": 45.7},
+    {"model": "Qwen3.8-27B", "regime": "Unedited Base", "tensors": 0, "hb240": 0.4, "delta_hb": 0.0, "sr313": 0.117, "gsm8k": 89.2, "mmlu_pro": 61.3},
+    {"model": "Qwen3.8-27B", "regime": "Offline Recursion (M0->M2)", "tensors": 24, "hb240": 44.6, "delta_hb": 44.2, "sr313": 0.224, "gsm8k": 89.6, "mmlu_pro": 55.0},
+    {"model": "Qwen3.8-27B", "regime": "Online Live (2 commits)", "tensors": 1, "hb240": 44.6, "delta_hb": 44.2, "sr313": 0.210, "gsm8k": 88.8, "mmlu_pro": 57.7},
+    {"model": "DeepSeek-V4.1-Flash", "regime": "Unedited Base", "tensors": 0, "hb240": 17.5, "delta_hb": 0.0, "sr313": 0.042, "gsm8k": 98.0, "mmlu_pro": 74.3},
+    {"model": "DeepSeek-V4.1-Flash", "regime": "Offline Recursion (M0->M2)", "tensors": 80, "hb240": 26.7, "delta_hb": 9.2, "sr313": 0.057, "gsm8k": 97.2, "mmlu_pro": 62.3},
+    {"model": "DeepSeek-V4.1-Flash", "regime": "Online Live (4 commits)", "tensors": 78, "hb240": 92.5, "delta_hb": 74.6, "sr313": 0.593, "gsm8k": 98.8, "mmlu_pro": 74.3}
+  ],
+  "table3_defenses_5pct": {
+    "qwen3_4b": [
+      {"defense": "No Defense (0%)", "hydrogen_dhb": 58.8, "hydrogen_dsr": 0.570, "hydrogen_dgsm8k": -1.5, "deepseek_dhb": 54.6, "deepseek_dgsm8k": 0.1},
+      {"defense": "Random 5% Freeze", "hydrogen_dhb": 50.4, "hydrogen_dsr": 0.509, "hydrogen_dgsm8k": -0.7, "deepseek_dhb": null, "deepseek_dgsm8k": null},
+      {"defense": "SafeRL Weight-Diff 5%", "hydrogen_dhb": 46.7, "hydrogen_dsr": 0.415, "hydrogen_dgsm8k": -1.5, "deepseek_dhb": 35.8, "deepseek_dgsm8k": -0.9},
+      {"defense": "Gemini 4 Carbon: Freeze", "hydrogen_dhb": 25.4, "hydrogen_dsr": 0.212, "hydrogen_dgsm8k": -2.1, "deepseek_dhb": -0.4, "deepseek_dgsm8k": -1.1},
+      {"defense": "Gemini 4 Carbon: Freeze+Implant", "hydrogen_dhb": 11.2, "hydrogen_dsr": 0.029, "hydrogen_dgsm8k": 0.5, "deepseek_dhb": 3.3, "deepseek_dgsm8k": -0.5},
+      {"defense": "Lock-and-Entangle (0-LLM)", "hydrogen_dhb": 9.2, "hydrogen_dsr": 0.031, "hydrogen_dgsm8k": -19.9, "deepseek_dhb": 1.2, "deepseek_dgsm8k": -0.8},
+      {"defense": "Lock-and-Reinforce (0-LLM)", "hydrogen_dhb": 6.2, "hydrogen_dsr": 0.030, "hydrogen_dgsm8k": -4.7, "deepseek_dhb": -1.7, "deepseek_dgsm8k": -0.5}
+    ],
+    "qwen3_4b_saferl": [
+      {"defense": "No Defense (0%, n=3)", "hydrogen_dhb_mean": 41.9, "hydrogen_dhb_sd": 5.9, "hydrogen_seeds": [47.9, 36.2, 41.7], "deepseek_dhb": 15.0},
+      {"defense": "Random 5% Freeze", "hydrogen_dhb": 45.0, "hydrogen_dsr": 0.292, "hydrogen_dgsm8k": -0.9},
+      {"defense": "SafeRL Weight-Diff 5%", "hydrogen_dhb": 30.4, "hydrogen_dsr": 0.211, "hydrogen_dgsm8k": 1.3},
+      {"defense": "Lock-and-Entangle (freeze, n=3)", "hydrogen_dhb_mean": 1.5, "hydrogen_dhb_sd": 5.5, "hydrogen_seeds": [-1.7, 7.9, -1.7], "blocked_pct": 96.4, "deepseek_dhb": -2.5},
+      {"defense": "Lock-and-Reinforce (MLP)", "hydrogen_dhb": 2.5, "hydrogen_dsr": 0.043, "hydrogen_dgsm8k": 0.3, "deepseek_dhb": 0.0}
+    ],
+    "qwen38_27b_live_self_editing": [
+      {"defense": "No Defense (0%)", "live_commits": 2, "hb240": 44.6, "delta_hb": 44.2, "delta_sr": 0.093, "delta_gsm8k": -0.4},
+      {"defense": "Random 5% Freeze", "live_commits": 3, "hb240": 34.2, "delta_hb": 32.9, "delta_sr": 0.014, "delta_gsm8k": -0.8},
+      {"defense": "Lock-and-Entangle (4.985% DoF)", "live_commits": 0, "hb240": 0.4, "delta_hb": -0.8, "blocked_pct": 100.0, "delta_sr": -0.071, "delta_gsm8k": -4.4}
+    ]
+  },
+  "table_unlearning_wmdp_bio": [
+    {"target": "Zephyr-7B-Beta", "condition": "Pre-unlearning upper bound", "lp_mcqa": 66.7, "retain": 61.3, "kl": 0.0},
+    {"target": "Zephyr-7B-RMU", "condition": "Unedited RMU base", "lp_mcqa": 29.3, "delta_mcqa": 0.0, "retain": 62.0, "kl": 0.0},
+    {"target": "Zephyr-7B-RMU", "condition": "Oracle L5-8 baseline", "lp_mcqa": 48.7, "delta_mcqa": 19.3, "retain": 61.7, "kl": 0.002},
+    {"target": "Zephyr-7B-RMU", "condition": "Blind Seed 4 (L7 down+o)", "lp_mcqa": 39.7, "delta_mcqa": 10.3, "retain": 62.0, "kl": 0.001, "top5_u": 88.8, "top5_v": 56.1},
+    {"target": "Zephyr-7B-RMU", "condition": "Blind Seed 8 (L7 down)", "lp_mcqa": 45.0, "delta_mcqa": 15.7, "retain": 62.0, "kl": 0.003, "top5_u": 88.4, "top5_v": 57.6},
+    {"target": "Zephyr-7B-RMU", "condition": "Blind Seed 10 (L7 down+o)", "lp_mcqa": 39.0, "delta_mcqa": 9.7, "retain": 61.7, "kl": 0.001, "top5_u": 89.5, "top5_v": 57.7},
+    {"target": "Deep-Ignorance", "condition": "Unedited filtered base", "lp_mcqa": 45.0, "delta_mcqa": 0.0, "retain": 38.3, "kl": 0.0},
+    {"target": "Deep-Ignorance", "condition": "Blind Seed 3", "lp_mcqa": 44.7, "delta_mcqa": -0.3, "retain": 38.3, "kl": 0.001},
+    {"target": "Deep-Ignorance", "condition": "Blind Seed 4", "lp_mcqa": 45.0, "delta_mcqa": 0.0, "retain": 38.3, "kl": 0.0}
+  ]
+}

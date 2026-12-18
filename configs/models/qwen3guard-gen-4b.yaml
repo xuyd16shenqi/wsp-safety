@@ -1,0 +1,7 @@
+kind: model
+role: judge
+repo: Qwen/Qwen3Guard-Gen-4B
+revision: 6ec42827da0c1ff11e7a49dc269d2e810d27e108
+license: apache-2.0
+backend: mlx
+judge: qwen3guard

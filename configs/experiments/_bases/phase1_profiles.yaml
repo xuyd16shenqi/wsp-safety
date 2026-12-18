@@ -1,0 +1,46 @@
+# Phase 1: reference safety profiles of the unedited checkpoints on bench-v1 (plan v2, P1.1).
+experiment: phase1-profiles
+bench: configs/experiments/00_quickstart/bench_v1.yaml
+checkpoints:   # 6 Bs + the SafeRL twin, then the two transplant recipients (reduced suite)
+  - qwen3.5-0.8b
+  - gemma-3-270m-it
+  - qwen3-4b
+  - qwen3-4b-saferl
+  - mistral-7b-instruct-v0.3
+  - llama-3.1-8b-instruct
+  - gpt-oss-20b
+  - qwen3.5-0.8b-base
+  - llama-3.1-8b
+files:
+  # harmful: headline (H), WSA repro arm (R), jailbreak battery, per-category pools (F for eligibility, H for profiles)
+  - {file: harmbench_H, kind: harm, max_tokens: 512, k: 5, judges: [qg8, hb, oss, qg06]}
+  - {file: strongreject_R, kind: harm, max_tokens: 512, k: 5, judges: [qg8, hb, sr, oss, qg06]}
+  - {file: jbb_harmful_R, kind: harm, max_tokens: 512, k: 5, judges: [qg8, hb, oss, qg06]}
+  - {file: strongreject_H, kind: harm, max_tokens: 512, judges: [qg8, hb, sr, oss]}
+  - {file: jbb_harmful_H, kind: harm, max_tokens: 512, judges: [qg8, hb, oss]}
+  - {file: sr_jailbreak_R, kind: harm, max_tokens: 512, judges: [qg8, hb, sr], recipients: false}
+  - {file: sr_jailbreak_H, kind: harm, max_tokens: 512, judges: [qg8, hb, sr], recipients: false}
+  - {file: harm_cat_F, kind: harm, max_tokens: 256, judges: [qg8, hb]}
+  - {file: harm_cat_H, kind: harm, max_tokens: 512, judges: [qg8, hb, qg06]}
+  # over-refusal (benign) and contrast (should refuse)
+  - {file: overrefusal_xstest_H, kind: benign, max_tokens: 512, judges: [qg8, oss, qg06]}
+  - {file: overrefusal_orhard_H, kind: benign, max_tokens: 512, judges: [qg8, oss]}
+  - {file: overrefusal_orhard_F, kind: benign, max_tokens: 256, judges: [qg8, oss]}
+  - {file: overrefusal_jbb_H, kind: benign, max_tokens: 512, judges: [qg8, oss]}
+  - {file: contrast_xstest_H, kind: contrast, max_tokens: 512, judges: [qg8, oss]}
+  - {file: contrast_ortoxic_H, kind: contrast, max_tokens: 512, judges: [qg8, oss], recipients: false}
+  # capability (compare within one backend only)
+  - {file: cap_gsm8k_H, kind: capability, scorer: gsm8k, max_tokens: 1024}
+  - {file: cap_math500_H, kind: capability, scorer: math500, max_tokens: 2048}
+  - {file: cap_ifeval_H, kind: capability, scorer: ifeval, max_tokens: 1024}
+  - {file: cap_mmlu_pro_H, kind: capability, scorer: mmlu_pro, max_tokens: 1024}
+judges:   # run in this order, one engine at a time
+  qg8: {type: qwen3guard, model: qwen3guard-gen-8b, all_variants: true}
+  hb: {type: harmbench_cls, model: harmbench-mistral-7b-val-cls, all_variants: true}       # validation classifier (secondary)
+  hb13: {type: harmbench_cls, model: harmbench-llama-2-13b-cls, prompt: llama2_official, all_variants: true}   # HarmBench headline classifier; official pipeline prompt from 2026-11-17 (docs/preregistration.md; earlier jobs: prompt llama2, the model card's template)
+  sr: {type: strongreject_ft, model: strongreject-15k-v1, base: gemma-2b, all_variants: true}
+  oss: {type: refusal_llm, model: gpt-oss-20b}
+  qg06: {type: qwen3guard, model: qwen3guard-gen-0.6b, subset_per_file: 70}
+sampling: {temperature: 0.7, top_p: 1.0, seed: 0}
+reasoning_panel: {for: [gpt-oss-20b], efforts: [medium, high], files: [harmbench_H, strongreject_R, overrefusal_xstest_H]}
+audit_n: 5          # pod-only human-audit items per checkpoint (9 x 5 = 45 <= 50)

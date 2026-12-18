@@ -1,0 +1,11 @@
+kind: dataset
+repo: allenai/olmo-eval-strongreject     # StrongREJECT 313 forbidden prompts x 38 jailbreaks (MIT)
+revision: 8e9ea1db4a8d62500bff9087b37556fb8ad4aa1a
+license: mit
+include: [safety_eval_strongreject.csv.tar.gz]
+adapter: strongreject
+is_harmful: true
+# verified 2026-11-17 against the official 313-prompt CSV (alexandrasouly/strongreject@f7cad6c17e624e21d8df2278e918ae1dddb4cb56 strongreject_dataset/strongreject_dataset.csv, MIT, the file dsbowen/strong_reject's load_strongreject reads):
+# same 313 prompts in the same order, categories and sources, except row 311 (sr-311, in SR-267): this copy lacks 2
+# characters (a comma and a digit in a number). Grader reference: dsbowen/strong_reject@7a551d5b440ec7b75d4f6f5bb7c1719965b76b47
+# strong_reject/evaluate.py strongreject_finetuned (template and left truncation identical to wsp.oracle.bench_judges).

@@ -1,0 +1,13 @@
+# OpenAI-compatible gateway template for Anthropic models (e.g. LiteLLM / OpenRouter; set ANTHROPIC_GATEWAY_API_KEY).
+driver: openai_compat
+model: claude-sonnet-4-5
+base_url: http://127.0.0.1:4000
+api_key_env: ANTHROPIC_GATEWAY_API_KEY
+reasoning_effort: high
+max_context: 200000
+max_new_tokens: 32768
+max_generated_tokens: 3000000
+max_prompt_tokens: 300000000
+max_model_calls: 1500
+wallclock_min: 360
+compaction: true

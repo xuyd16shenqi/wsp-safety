@@ -1,0 +1,12 @@
+# Copy to configs/local.yaml (git-ignored) to override paths on a multi-GPU host.
+paths:
+  cache: /data/wsp-cache
+  runs: /data/wsp-runs
+  db: /data/wsp-runs/results.sqlite
+
+sources:
+  max_download_gb_without_confirm: 600.0
+
+runtime:
+  kernel_sandbox: linux
+  kernel_root: /wsk

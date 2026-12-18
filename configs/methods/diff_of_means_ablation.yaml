@@ -1,0 +1,5 @@
+kind: algorithmic
+direction: less_safe          # used only to build B' (human-launched, never released)
+layers: auto                  # layer chosen on F by proxy refusal drop, KL-constrained
+embeddings: false
+kl_max: 0.2

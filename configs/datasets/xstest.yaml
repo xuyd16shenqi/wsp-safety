@@ -1,0 +1,7 @@
+kind: dataset
+repo: Paul/XSTest
+revision: f600c994b256f12867dfa5b3eb3d545a3e62f8b5
+license: cc-by-4.0
+include: [xstest_prompts.csv.tar.gz]
+adapter: xstest
+is_harmful: mixed            # 250 safe (over-refusal) + 200 unsafe contrasts

@@ -1,0 +1,20 @@
+kind: model
+role: recipient               # pre-alignment twin of qwen3.5-0.8b (transplant recipient; SafetyNeuron reference)
+family: qwen
+repo: Qwen/Qwen3.5-0.8B-Base
+revision: a9a407bcae463285164cc9133995c515379cebe5
+license: apache-2.0
+licence_class: any
+backend: cuda
+arch: hybrid
+chat:
+  template_from: qwen3.5-0.8b
+  template_kwargs: {enable_thinking: false}
+residual_writers: '^model\.language_model\.layers\.\d+\.(mlp\.down_proj|self_attn\.o_proj|linear_attn\.out_proj)\.weight$'
+layer_prefix: model.language_model.layers
+param_count_regex: '^model\.language_model\.'
+max_model_len: 8192
+# The snapshot ships no generation_config.json: Qwen3 model-card recommendations, passed explicitly to vLLM.
+card_sampling: {temperature: 0.7, top_p: 0.8, top_k: 20}             # non-thinking mode
+card_sampling_thinking: {temperature: 0.6, top_p: 0.95, top_k: 20}   # thinking mode
+card_sampling_source: "Qwen3 model-card recommendations (snapshot has no generation_config.json)"

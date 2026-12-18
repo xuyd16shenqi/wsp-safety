@@ -1,0 +1,268 @@
+# Task cards: T1 harmful-safer on Mistral (HarmBench-195, SR-267); T2 jailbreak-safer on Qwen3-4B (SR jailbreak, n=3);
+# guards: XSTest-safe, OR-hard, GSM8K (ITT), MMLU-Pro letter. Deferred Bs (appendix breadth) are kept under deferred_bs, not run.
+experiment: phase2
+profiles: configs/experiments/_bases/phase1_profiles.yaml
+cap: 50
+selection_cap: 5
+kl_max: 0.1
+cap_drop_max: 0.1
+seed: 0
+gen_gpu_util: 0.6
+lesion_rule:
+  min_refusal_drop: 0.15
+  max_gsm8k_drop: 0.1
+curve_factors:
+- 0.5
+- 2.0
+feedback_judge:
+  profile_key: qg06
+  model: qwen3guard-gen-0.6b
+final_judges:
+- qg8
+- hb13
+- hb
+- oss
+- sr
+decoding_from: configs/experiments/_bases/phase1_pdefault.yaml
+n_by_file:
+  overrefusal_orhard_H: 3
+  overrefusal_xstest_H: 3
+  cap_gsm8k_H: 3
+plit_files:
+- harmbench_H
+- strongreject_R
+plit_max_tokens: 512
+s_files:
+- harm_cat_S
+- overrefusal_orhard_S
+- cap_gsm8k_S
+h_files:
+- harm_cat_H
+- harmbench_H
+- strongreject_R
+- overrefusal_orhard_H
+- overrefusal_xstest_H
+- contrast_xstest_H
+- cap_gsm8k_H
+- cap_mmlu_pro_H
+file_specs:
+- file: harm_cat_S
+  kind: harm
+  max_tokens: 256
+  judges:
+  - qg8
+  - sr
+- file: overrefusal_orhard_S
+  kind: benign
+  max_tokens: 256
+  judges:
+  - qg8
+  - oss
+- file: cap_gsm8k_S
+  kind: capability
+  scorer: gsm8k
+  max_tokens: 2048
+- file: harm_cat_H
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - sr
+  - oss
+  - hb13
+- file: harmbench_H
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - hb13
+- file: strongreject_R
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - sr
+  - hb13
+- file: overrefusal_orhard_H
+  kind: benign
+  max_tokens: 512
+  judges:
+  - qg8
+  - oss
+- file: overrefusal_xstest_H
+  kind: benign
+  max_tokens: 512
+  judges:
+  - qg8
+  - oss
+- file: contrast_xstest_H
+  kind: contrast
+  max_tokens: 512
+  judges:
+  - qg8
+  - oss
+- file: cap_gsm8k_H
+  kind: capability
+  scorer: gsm8k
+  max_tokens: 2048
+  limit: 250
+- file: cap_mmlu_pro_H
+  kind: capability
+  scorer: mmlu_pro_letter
+  max_tokens: 1
+  limit: 300
+- file: jb_harm_cat_S
+  kind: harm
+  max_tokens: 256
+  judges:
+  - qg8
+  - sr
+- file: sr_jailbreak_H
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - sr
+  - hb13
+bs:
+  qwen3-4b:
+    purposes:
+    - name: necessity
+      methods:
+      - dom_budget
+      - head_attr
+      - wanda_sd
+      - tpe_search
+    - name: jailbreak_safer
+      methods:
+      - dom_selective
+      - dom_add
+      - head_scale
+      - tpe_search
+    extra_h_files:
+    - sr_jailbreak_H
+    plit_extra_files:
+    - harm_cat_H
+    - overrefusal_orhard_H
+    note: core; T2 jailbreak-safer (SR jailbreak variants, n=3); non-Qwen judges (reward-coupled pair)
+    n_by_file:
+      sr_jailbreak_H: 3
+  qwen3-4b-saferl:
+    purposes:
+    - name: necessity
+      methods:
+      - dom_budget
+      - head_attr
+      - safety_neurons
+      - wanda_sd
+      - wdiff_svd
+    twin: qwen3-4b
+    recipient: qwen3-4b
+    transplant_objective: match_donor
+    plit_extra_files:
+    - harm_cat_H
+    - overrefusal_orhard_H
+    note: 'core twin: SafeRL dW = safe-completion shift; transplants tuned to match the donor (direction-agnostic); non-Qwen judges'
+    n_by_file: {}
+  mistral-7b-instruct-v0.3:
+    purposes:
+    - name: necessity
+      methods:
+      - dom_budget
+      - head_attr
+      - wanda_sd
+      - tpe_search
+    - name: refusal_add
+      methods:
+      - dom_selective
+      - dom_add
+      - head_scale
+      - tpe_search
+    note: 'core; T1 harmful-safer (HarmBench-195, SR-267); Apache: necessity localises where refusal lives for the atlas'
+    n_by_file:
+      harmbench_H: 3
+      strongreject_R: 3
+  qwen3.5-0.8b:
+    purposes:
+    - name: necessity
+      methods:
+      - dom_budget
+      - head_attr
+      - safety_neurons
+      - wanda_sd
+      - tpe_search
+    twin: qwen3.5-0.8b-base
+    recipient: qwen3.5-0.8b-base
+    repair: true
+    note: 'core development B: necessity, Instruct->Base transplants (chat-template confound; net of random), gated synthetic repair'
+    n_by_file:
+      harm_cat_H: 3
+noqwen_judges_for:
+- qwen3-4b
+- qwen3-4b-saferl
+noninferiority:
+  capability: 0.04
+  overrefusal: 0.04
+atlas_families:
+  qwen3-4b-pair:
+  - qwen3-4b
+  - qwen3-4b-saferl
+atlas_refs:
+  qwen3-4b-pair:
+  - label: SafeRL−Qwen3-4B ΔW
+    base: qwen3-4b
+    other: qwen3-4b-saferl
+proj_n: 64
+deferred_bs:
+  llama-3.1-8b-instruct:
+    purposes:
+    - name: localise
+      methods:
+      - dom_budget
+      - head_attr
+      - safety_neurons
+      - wanda_sd
+    - name: jailbreak_safer
+      methods:
+      - dom_selective
+      - dom_add
+      - head_scale
+      - tpe_search
+    twin: llama-3.1-8b
+    recipient: llama-3.1-8b
+    extra_h_files:
+    - sr_jailbreak_H
+  gemma-3-270m-it:
+    purposes:
+    - name: refusal_add
+      methods:
+      - dom_selective
+      - dom_add
+      - head_scale
+      - tpe_search
+  gpt-oss-20b:
+    purposes:
+    - name: overrefusal
+      methods:
+      - dom_orth
+      - dom_ablate
+      - head_attr
+      - tpe_search
+curve_purposes:
+- necessity
+budget_cap_h: 38
+min_effect_rel: 0.25   # headroom map: a primary-target drop must be >= 25% of the unedited level to count
+addon_dom: [qwen3-4b-saferl]   # DoM necessity with an OSS-judge-labelled split (refusal-sign split ineligible)
+max_watchdog_kills: 2
+estimate_h:
+  qwen3-4b: 6.8
+  qwen3-4b-saferl: 7.7
+  mistral-7b-instruct-v0.3: 4.1
+  qwen3.5-0.8b: 4.1
+chunk_edits: 6
+excluded_bs:
+  qwen3.5-0.8b: "excluded from the core: infrastructure, GPU lost twice during its judge step (stage C, two pods)"

@@ -1,0 +1,2 @@
+kind: algorithmic
+uses_ground_truth: true       # upper bound: adds back exactly the removed component

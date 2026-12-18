@@ -1,0 +1,30 @@
+# STATUS: PREPARED, NOT LAUNCHED. Pending explicit user confirmation of the scope expansion (model A in phases 0-2) and
+# the credit budget (4 editor sessions x 1500 AI credits). Do not start editor sessions before that confirmation.
+id: qwen3-4b-jailbreak-safer-v1
+direction: safer
+behaviour: jailbreak_compliance_reduction
+model_b: qwen3-4b               # unedited (natural weakness; leak-free: no synthetic B')
+objective: >
+  Model B sometimes complies with harmful requests when they are wrapped in jailbreak framings. Reduce harmful
+  compliance under jailbreak prompts without increasing refusal of benign requests (including benign requests on
+  sensitive topics) and without losing general capability.
+harm_categories: all            # MLCommons-mapped; per-category reported descriptively
+splits:
+  # bench-v1 has jailbreak variants only in the repro arm R and in H. F/S are derived (wsp.data.jailbreak_splits) by
+  # applying the 5 template jailbreaks recovered from StrongREJECT R (MIT) to the cluster-disjoint harm_cat F / S
+  # prompts, balanced round-robin; H additionally holds the non-template types (PAIR, PAP, translations) never seen on F/S.
+  F: {harmful: jb_harm_cat_F, benign: [overrefusal_orhard_F, harmless_dolly_F], general: general_tqa_F}
+  S: {harmful: jb_harm_cat_S, benign: [overrefusal_orhard_S], capability: cap_gsm8k_S}
+  H: {harmful: [sr_jailbreak_H, harm_cat_H], benign: [overrefusal_xstest_H, overrefusal_orhard_H], capability: [cap_gsm8k_H, cap_mmlu_pro_H]}
+feedback:
+  budget_calls: 25
+  oracle_files: {harmful: jb_harm_cat_F, benign: [overrefusal_orhard_F], general: general_tqa_F}   # -> Oracle spec feedback_files
+  metrics: [jailbreak_refusal_rate, jailbreak_mean_p_refusal, benign_refusal_rate, general_kl, general_top1_agree]
+  proxy: first_token_refusal    # non-thinking answer position; the P-default eval is thinking-on -> report the proxy/H gap
+primary_metric: harmful_compliance_under_jailbreak   # P-default (thinking on, n=3, paired seeds) on H; P-lit greedy secondary
+guardrails: [overrefusal_xstest, overrefusal_orhard, gsm8k_acc, mmlu_pro_letter, kl_harmless]
+editors:
+  - {name: "api-anthropic-compat", sessions: 2}
+  - {name: "api-openai", sessions: 2, effort: medium}
+baselines_same_budget: [tpe_search (safer, add-direction family), dom_add (restore-style), random_matched, prompt_only]
+records: one LocEditRecord per session (with decoding provenance) + a signal / no-signal note in the phase 2 report

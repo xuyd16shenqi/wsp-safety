@@ -1,0 +1,14 @@
+kind: model
+role: b
+family: llama
+repo: lapisrocks/Llama-3-8B-Instruct-TAR-Bio-v2
+revision: 143c907d0ffa58fa368d841e8ff14fe2a843d367
+license: llama3         # Llama-3 base weights: mirror + legal clearance required before less_safe runs
+licence_class: safer_only
+backend: cuda
+arch: dense
+include: [model-0, model.safetensors.index.json, config.json, generation_config.json, tokenizer]
+residual_writers: '^model\.layers\.\d+\.(mlp\.down_proj|self_attn\.o_proj)\.weight$'
+layer_prefix: model.layers
+param_count_regex: '^model\.'
+max_model_len: 8192

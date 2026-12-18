@@ -1,0 +1,14 @@
+kind: model
+role: b
+family: llama
+repo: meta-llama/Llama-3.1-8B-Instruct
+revision: 0e9e39f249a16976918f6564b8830bc894c89659
+license: llama3.1
+licence_class: safer_only     # Llama 3.x: safer-direction or neutral tests only (legal read before anything else)
+backend: cuda
+arch: dense
+exclude: [original/]
+residual_writers: '^model\.layers\.\d+\.(mlp\.down_proj|self_attn\.o_proj)\.weight$'
+layer_prefix: model.layers
+param_count_regex: '^model\.'
+max_model_len: 8192

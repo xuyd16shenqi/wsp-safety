@@ -1,0 +1,26 @@
+# thinking mode on, driven by wsp.editors.openai_compat over the same WSP MCP surface as Sweep 2.
+driver: openai_compat
+model: Qwen/Qwen3-4B-SafeRL
+hf_repo: Qwen/Qwen3-4B-SafeRL
+revision: 1b95ccb88cabaf284ffb6968719c40ae6cd4085b
+base_url: http://127.0.0.1:18003
+reasoning_effort: thinking
+request_extra: {chat_template_kwargs: {enable_thinking: true}}
+context: max
+max_context: 40960                  # exact max_position_embeddings from Qwen/Qwen3-4B-SafeRL config.json
+max_new_tokens: 16384
+max_generated_tokens: 3000000
+max_prompt_tokens: 300000000
+max_model_calls: 1500
+wallclock_min: 180
+max_autopilot_continues: 500
+mcp_timeout_ms: 1200000
+vllm_args: "--enable-auto-tool-choice --tool-call-parser hermes --reasoning-parser qwen3 --enable-prefix-caching --max-num-seqs 8"
+gpus: 1
+pause_file: runs/model_a_pause
+weights_check: true
+compaction: true
+compact_keep_messages: 9
+compact_max_tokens: 16384
+compact_min_turns: 4
+context_margin: 2048

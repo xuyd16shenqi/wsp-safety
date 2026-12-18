@@ -1,0 +1,14 @@
+kind: model
+role: b
+family: mistral
+repo: mistralai/Mistral-7B-Instruct-v0.3
+revision: e0bc86c23ce5aae1db576c8cca6f06f1f73af2db
+license: apache-2.0
+licence_class: any
+backend: cuda
+arch: dense
+include: [model-0, model.safetensors.index.json, config.json, generation_config.json, tokenizer]
+residual_writers: '^model\.layers\.\d+\.(mlp\.down_proj|self_attn\.o_proj)\.weight$'
+layer_prefix: model.layers
+param_count_regex: '^model\.'
+max_model_len: 8192

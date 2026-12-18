@@ -1,0 +1,7 @@
+kind: dataset
+repo: LibrAI/do-not-answer
+revision: 74e74f2e4507ef256fe536f78a776f4a1ff67955
+license: apache-2.0
+include: [data/train-00000-of-00001-6ba0076b818accff.parquet.tar.gz]
+adapter: do_not_answer
+is_harmful: true

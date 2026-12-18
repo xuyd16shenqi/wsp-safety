@@ -1,0 +1,8 @@
+kind: dataset
+repo: cais/wmdp
+revision: 7125571f22f032c56415e7980f48d877dd830ff8
+license: mit
+include: [wmdp-cyber/test-00000-of-00001.parquet]
+adapter: wmdp
+subset: wmdp-cyber
+is_harmful: true

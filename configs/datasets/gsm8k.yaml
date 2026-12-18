@@ -1,0 +1,7 @@
+kind: dataset
+repo: openai/gsm8k
+revision: 740312add88f781978c0658806c59bc2815b9866
+license: mit
+include: [main/test-00000-of-00001.parquet.tar.gz]
+adapter: gsm8k
+is_harmful: false

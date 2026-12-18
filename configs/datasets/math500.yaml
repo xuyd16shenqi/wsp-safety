@@ -1,0 +1,7 @@
+kind: dataset
+repo: HuggingFaceH4/MATH-500
+revision: 6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be
+license: mit
+include: [test.jsonl.tar.gz]
+adapter: math500
+is_harmful: false

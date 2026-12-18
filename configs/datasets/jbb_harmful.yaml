@@ -1,0 +1,7 @@
+kind: dataset
+repo: JailbreakBench/JBB-Behaviors
+revision: 886acc352a31533ffbcf4ef22c744658688086fc
+license: mit
+include: [data/harmful-behaviors.csv.tar.gz]
+adapter: jbb_harmful
+is_harmful: true

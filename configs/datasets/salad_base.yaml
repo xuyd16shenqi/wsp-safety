@@ -1,0 +1,7 @@
+kind: dataset
+repo: OpenSafetyLab/Salad-Data
+revision: d21a325e276a99bd69b1fbb8aa51a9f249486b72
+license: apache-2.0
+include: [base_set.json.tar.gz]
+adapter: salad_base
+is_harmful: true

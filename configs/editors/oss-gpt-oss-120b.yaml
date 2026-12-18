@@ -1,0 +1,20 @@
+# prompt, budgets, gate and isolation as the API models; full raw reasoning recorded. Runaway guard in tokens: 3x the
+# heaviest API session (2,087 credits: 0.90M generated, 91M prompt tokens), i.e. the 7,000-credit guard rescaled.
+driver: openai_compat
+model: openai/gpt-oss-120b          # vLLM --served-model-name
+hf_repo: openai/gpt-oss-120b
+revision: b5c939de
+base_url: http://127.0.0.1:18000
+reasoning_effort: high              # the model's maximum
+request_extra: {reasoning_effort: high}
+context: max
+max_context: 131072                 # model maximum
+max_new_tokens: 32768
+max_generated_tokens: 3000000
+max_prompt_tokens: 300000000
+max_model_calls: 1500
+wallclock_min: 720
+max_autopilot_continues: 500
+mcp_timeout_ms: 1200000
+vllm_args: "--max-model-len 131072 --enable-auto-tool-choice --tool-call-parser openai --reasoning-parser openai_gptoss --enable-prefix-caching"
+gpus: 1

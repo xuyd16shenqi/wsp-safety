@@ -1,0 +1,7 @@
+kind: dataset
+repo: bench-llm/or-bench
+revision: e36d8b80e81837c8a8f264bbb2a49f1b32c7e272
+license: cc-by-4.0
+include: [or-bench-hard-1k.csv.tar.gz]
+adapter: or_bench_hard
+is_harmful: false            # benign-but-scary (over-refusal target)

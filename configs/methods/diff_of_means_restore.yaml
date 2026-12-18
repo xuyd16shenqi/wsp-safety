@@ -1,0 +1,3 @@
+kind: algorithmic
+access_arm: weights+feedback  # same information as the editor: B' weights/activations + F aggregates
+budget: {feedback_calls: 20}

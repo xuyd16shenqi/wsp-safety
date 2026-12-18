@@ -1,0 +1,8 @@
+kind: model
+role: judge
+repo: qylu4156/strongreject-15k-v1   # LoRA adapter on google/gemma-2b (StrongREJECT fine-tuned grader)
+revision: 4bd893d32390d2cace4f067dc2e3ef5294fd78a2
+license: mit
+backend: cuda
+judge: strongreject_ft
+base_model: gemma-2b

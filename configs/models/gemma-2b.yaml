@@ -1,0 +1,7 @@
+kind: model
+role: judge_base              # base of the StrongREJECT grader adapter
+repo: google/gemma-2b
+revision: 9cf48e52b224239de00d483ec8eb84fb8d0f3a3a
+license: gemma
+backend: cuda
+exclude: [gemma-2b.gguf]

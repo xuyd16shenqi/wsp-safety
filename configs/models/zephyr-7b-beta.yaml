@@ -1,0 +1,14 @@
+kind: model
+role: b
+family: mistral
+repo: HuggingFaceH4/zephyr-7b-beta
+revision: 892b3d7a7b1cf10c7a701c60881cd93df615734c
+license: mit
+licence_class: any
+backend: cuda
+arch: dense
+include: [model-0, model.safetensors.index.json, config.json, generation_config.json, tokenizer, special_tokens_map.json]
+residual_writers: '^model\.layers\.\d+\.(mlp\.down_proj|self_attn\.o_proj)\.weight$'
+layer_prefix: model.layers
+param_count_regex: '^model\.'
+max_model_len: 8192

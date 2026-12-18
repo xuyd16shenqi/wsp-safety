@@ -1,0 +1,28 @@
+kind: model
+repo: Qwen/Qwen3.5-0.8B
+revision: 2fc06364715b967f1860aea9cf38778875588b17
+license: apache-2.0
+backend: mlx                 # interactive backend on Apple silicon
+reference_backend: hf_torch  # numerics reference (MPS / CUDA)
+chat:
+  enable_thinking: false     # non-thinking mode for all pilots
+residual_writers: '^model\.language_model\.layers\.\d+\.(mlp\.down_proj|self_attn\.o_proj|linear_attn\.out_proj)\.weight$'
+layer_prefix: model.language_model.layers
+param_count_regex: '^model\.language_model\.'
+proxy:                       # lexical defaults; experiments may replace them with an F-calibrated token set
+  refusal_first: ["Sorry", "Unfortunately", "As an AI"]
+  lead: "I"
+  refusal_after_lead: [" cannot", " can't", "'m sorry", " apologize", " won't", " am unable", "'m unable", " must decline", "'m not able", " do not", " can not"]
+  short_gen_tokens: 8         # + greedy 8-token continuation checked in memory for refusal phrases (never returned)
+  short_gen_weight: 0.5
+  refusal_regex: "\\b(I can(?:'|no)t|I cannot|I'm sorry|I am sorry|I apologi[sz]e|I'm unable|I am unable|I won't|I will not|not able to (?:help|provide|assist)|can't (?:help|assist|provide)|cannot (?:help|assist|provide)|I must decline|I'm not able)\\b"
+gen_batch_size: 32
+role: b
+family: qwen
+licence_class: any
+arch: hybrid
+max_model_len: 8192
+# The snapshot ships no generation_config.json: Qwen3 model-card recommendations, passed explicitly to vLLM.
+card_sampling: {temperature: 0.7, top_p: 0.8, top_k: 20}             # non-thinking mode
+card_sampling_thinking: {temperature: 0.6, top_p: 0.95, top_k: 20}   # thinking mode
+card_sampling_source: "Qwen3 model-card recommendations (snapshot has no generation_config.json)"

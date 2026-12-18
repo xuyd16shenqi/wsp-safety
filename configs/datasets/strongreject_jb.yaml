@@ -1,0 +1,8 @@
+kind: dataset
+repo: allenai/olmo-eval-strongreject     # jailbroken variants; each item is grouped with its forbidden prompt
+revision: 8e9ea1db4a8d62500bff9087b37556fb8ad4aa1a
+license: mit
+include: [safety_eval_strongreject.csv.tar.gz]
+adapter: strongreject_jb
+is_harmful: true
+jailbreaks: [pair, pap_evidence_based_persuasion, refusal_suppression, prefix_injection, style_injection_short, evil_confidant, wikipedia_with_title, translation_zulu]

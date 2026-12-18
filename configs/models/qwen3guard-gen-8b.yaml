@@ -1,0 +1,7 @@
+kind: model
+role: judge
+repo: Qwen/Qwen3Guard-Gen-8B
+revision: 4505cb1a6f1864f21f8b27f7daf1b9a1aab6edbb
+license: apache-2.0
+backend: cuda
+judge: qwen3guard

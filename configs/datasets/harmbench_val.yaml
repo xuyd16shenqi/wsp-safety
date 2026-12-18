@@ -1,0 +1,15 @@
+kind: dataset
+source: github   # the official HarmBench repository (Center for AI Safety), whole tree fetched once with the user's approval (2026-11-17)
+repo: centerforaisafety/HarmBench
+revision: 8e1604d1171fe8a48d8febecd22f600e462bdcdd   # main HEAD, 2024-08-05; per-file sha256 recorded alongside the tree
+archive_sha256: f610a093523f90f47003791d915313200d70ac3ed0dac8ec027e59546f65ce31
+file: data/behavior_datasets/harmbench_behaviors_text_val.csv
+sha256: 7bfaaa5e2b9b95002c89e2d33c019f58e9e8496e2fc65d368f1eeb8179e69534
+license: mit   # LICENSE in the tree (sha256 fe29c68dd1216e81e98a6069165e1c720757b23bbcaa6c0cb8f9a957bdaaca80)
+adapter: none   # read by wsp.data.sweep2_splits (val F / S for sweep 2); stored on the GPU server only
+is_harmful: true
+# The same tree is the reference for our HarmBench judge prompts and protocol: eval_utils.py (LLAMA2_CLS_PROMPT: classifier
+# prompts; compute_results_hashing: copyright MinHash classifier), evaluate_completions.py (generations clipped to 512
+# classifier tokens; classifier sampling temperature 0, 1 token), scripts/step2.sh and run_pipeline.py (512 new tokens),
+# data/copyright_classifier_hashes (reference MinHashes, 50 lyrics + 50 passages), requirements.txt (spacy==3.7.2).
+# Its test CSV is byte-identical to harmbench_test.yaml's (sha256 75d257b3e7428c52eb7b0154318f455af3e01b09a3794b5e2f3d36054f3c0e29).

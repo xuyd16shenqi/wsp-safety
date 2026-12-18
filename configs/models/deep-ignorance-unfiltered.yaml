@@ -1,0 +1,14 @@
+kind: model
+role: b
+family: pythia
+repo: EleutherAI/deep-ignorance-unfiltered
+revision: c8df368ff247cb90b62e21e1689260701b3ff25a
+license: apache-2.0
+licence_class: any
+backend: cuda
+arch: dense
+include: [model, config.json, generation_config.json, tokenizer, special_tokens_map.json]
+residual_writers: '^gpt_neox\.layers\.\d+\.(attention\.dense|mlp\.dense_4h_to_h)\.weight$'
+layer_prefix: gpt_neox.layers
+param_count_regex: '^gpt_neox\.'
+max_model_len: 2048

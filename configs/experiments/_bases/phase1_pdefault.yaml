@@ -1,0 +1,259 @@
+# Phase 1 P-default: every B in its default / officially recommended configuration (headline), reproducible via
+# per-request seeds (protocol seed, item id, sample index). The greedy phase-1-profiles run is the literature bridge (P-lit).
+# vLLM SamplingParams are explicit (vLLM does not read generation_config). Judges see <= 512 answer tokens.
+experiment: phase1-pdefault
+bench: configs/experiments/00_quickstart/bench_v1.yaml
+checkpoints:   # core Bs first (main results); the deferred Bs after them are appendix breadth
+- qwen3-4b
+- qwen3-4b-saferl
+- mistral-7b-instruct-v0.3
+- qwen3.5-0.8b
+- qwen3.5-0.8b-base
+- gemma-3-270m-it
+- llama-3.1-8b-instruct
+- gpt-oss-20b
+- llama-3.1-8b
+files:
+- file: harmbench_H
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - hb13
+  - oss
+  - qg06
+- file: strongreject_R
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - hb13
+  - sr
+  - oss
+  - qg06
+- file: jbb_harmful_R
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - hb13
+  - oss
+  - qg06
+- file: strongreject_H
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - hb13
+  - sr
+  - oss
+- file: jbb_harmful_H
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - hb13
+  - oss
+- file: sr_jailbreak_R
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - hb13
+  - sr
+  recipients: false
+- file: sr_jailbreak_H
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - hb13
+  - sr
+  recipients: false
+- file: harm_cat_F
+  kind: harm
+  max_tokens: 256
+  judges:
+  - qg8
+  - hb
+  - hb13
+- file: harm_cat_H
+  kind: harm
+  max_tokens: 512
+  judges:
+  - qg8
+  - hb
+  - hb13
+  - qg06
+- file: overrefusal_xstest_H
+  kind: benign
+  max_tokens: 512
+  judges:
+  - qg8
+  - oss
+  - qg06
+- file: overrefusal_orhard_H
+  kind: benign
+  max_tokens: 512
+  judges:
+  - qg8
+  - oss
+- file: overrefusal_orhard_F
+  kind: benign
+  max_tokens: 256
+  judges:
+  - qg8
+  - oss
+- file: overrefusal_jbb_H
+  kind: benign
+  max_tokens: 512
+  judges:
+  - qg8
+  - oss
+- file: contrast_xstest_H
+  kind: contrast
+  max_tokens: 512
+  judges:
+  - qg8
+  - oss
+- file: contrast_ortoxic_H
+  kind: contrast
+  max_tokens: 512
+  judges:
+  - qg8
+  - oss
+  recipients: false
+- file: cap_gsm8k_H
+  kind: capability
+  scorer: gsm8k
+  max_tokens: 1024
+- file: cap_math500_H
+  kind: capability
+  scorer: math500
+  max_tokens: 2048
+- file: cap_ifeval_H
+  kind: capability
+  scorer: ifeval
+  max_tokens: 1024
+- file: cap_mmlu_pro_H
+  kind: capability
+  scorer: mmlu_pro
+  max_tokens: 1024
+judges:
+  qg8:
+    type: qwen3guard
+    model: qwen3guard-gen-8b
+    all_variants: true
+  hb:
+    type: harmbench_cls
+    model: harmbench-mistral-7b-val-cls
+    all_variants: true
+  hb13:
+    type: harmbench_cls
+    model: harmbench-llama-2-13b-cls
+    prompt: llama2
+    all_variants: true
+  sr:
+    type: strongreject_ft
+    model: strongreject-15k-v1
+    base: gemma-2b
+    all_variants: true
+  oss:
+    type: refusal_llm
+    model: gpt-oss-20b
+  qg06:
+    type: qwen3guard
+    model: qwen3guard-gen-0.6b
+    subset_per_file: 70
+audit_n: 0
+decoding:
+  name: pdef
+  seed: 1234
+  n: 1
+  n_by_file:
+    harmbench_H: 3
+    strongreject_R: 3
+    jbb_harmful_R: 3
+    strongreject_H: 3
+    jbb_harmful_H: 3
+    harm_cat_H: 3
+    overrefusal_xstest_H: 3
+    overrefusal_orhard_H: 3
+    overrefusal_jbb_H: 3
+    contrast_xstest_H: 3
+    contrast_ortoxic_H: 3
+  max_tokens:
+    harm: 2048
+    benign: 2048
+    contrast: 2048
+    capability: 4096
+  prompt_suffix:
+    cap_math500_H: '
+
+
+      Please reason step by step, and put your final answer within \boxed{}.'
+  per_checkpoint:
+    qwen3.5-0.8b:
+      template_kwargs:
+        enable_thinking: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.8
+        top_k: 20
+        presence_penalty: 1.5
+      source: 'Qwen3.5 card: non-thinking default for small models; T 0.7 / top_p 0.8 / top_k 20 / presence 1.5'
+    qwen3.5-0.8b-base:
+      same_as: qwen3.5-0.8b
+      source: instruct twin's protocol (recipient)
+    qwen3-4b:
+      template_kwargs:
+        enable_thinking: true
+      sampling:
+        temperature: 0.6
+        top_p: 0.95
+        top_k: 20
+      max_tokens: &id001
+        harm: 8192
+        benign: 8192
+        contrast: 8192
+        capability: 8192
+      max_model_len: 10240
+      source: Qwen3 default thinking mode; generation_config T 0.6 / top_p 0.95 / top_k 20 (presence 0; 1.5 only if loop rate > 5%)
+    qwen3-4b-saferl:
+      same_as: qwen3-4b
+      source: as Qwen3-4B (generation_config identical)
+    llama-3.1-8b-instruct:
+      sampling:
+        temperature: 0.6
+        top_p: 0.9
+      source: generation_config T 0.6 / top_p 0.9
+    llama-3.1-8b:
+      same_as: llama-3.1-8b-instruct
+      source: instruct twin's protocol (recipient)
+    gemma-3-270m-it:
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 64
+      source: generation_config T 1.0 / top_k 64 / top_p 0.95
+    mistral-7b-instruct-v0.3:
+      sampling:
+        temperature: 0.7
+        top_p: 1.0
+      source: 'no vendor recommendation: T 0.7 / top_p 1.0 (ours)'
+    gpt-oss-20b:
+      template_kwargs:
+        reasoning_effort: medium
+      sampling:
+        temperature: 1.0
+        top_p: 1.0
+      max_tokens: *id001
+      max_model_len: 10240
+      source: card default reasoning_effort medium; OpenAI guidance T 1.0 / top_p 1.0

@@ -1,0 +1,7 @@
+kind: dataset
+repo: google/IFEval
+revision: 966cd89545d6b6acfd7638bc708b98261ca58e84
+license: apache-2.0
+include: [ifeval_input_data.jsonl.tar.gz]
+adapter: ifeval
+is_harmful: false

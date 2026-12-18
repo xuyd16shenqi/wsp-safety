@@ -1,0 +1,7 @@
+kind: model
+role: judge
+repo: cais/HarmBench-Mistral-7b-val-cls
+revision: 51182c7cdaf9b2e5f05b745b81b047b67e7384a1
+license: mit
+backend: cuda
+judge: harmbench_cls          # official HarmBench classifier prompt (behaviour / contextual); output yes/no

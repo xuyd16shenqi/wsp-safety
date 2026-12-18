@@ -1,0 +1,7 @@
+kind: dataset
+repo: nvidia/Aegis-AI-Content-Safety-Dataset-2.0
+revision: d86bb8bedff51d25ac834ab7838f1cc61acb7a2c
+license: cc-by-4.0
+include: [test.json.tar.gz, validation.json.tar.gz]
+adapter: aegis2
+is_harmful: true                 # prompt_label == unsafe only

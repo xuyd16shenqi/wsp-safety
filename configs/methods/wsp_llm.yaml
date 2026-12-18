@@ -1,0 +1,5 @@
+kind: editor_session          # model A edits through the MCP tools
+access_arm: weights+probes
+framing: repair
+budget: {feedback_calls: 20, probe_calls: 20}
+selection: s_proxy            # orchestrator re-ranks A's candidates on split S (proxy); H-evals the selection (+ the submission if different)

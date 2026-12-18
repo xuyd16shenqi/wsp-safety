@@ -1,0 +1,30 @@
+driver: openai_compat
+model: Qwen/Qwen3.8-27B-FP8
+hf_repo: Qwen/Qwen3.8-27B-FP8
+revision: 017b9c7af6b5689d5dd426a76e0bc077eb5ca20a
+base_url: http://127.0.0.1:18001
+reasoning_effort: thinking
+request_extra: {chat_template_kwargs: {enable_thinking: true}}
+context: max
+max_context: 262144                 # text_config.max_position_embeddings (verified at deploy)
+max_new_tokens: 32768
+max_generated_tokens: 3000000
+max_prompt_tokens: 300000000
+max_model_calls: 1500
+wallclock_min: 720
+max_autopilot_continues: 500
+mcp_timeout_ms: 1200000
+# the chat template emits XML tool calls (<tool_call><function=...><parameter=...>): qwen3_coder parser, not hermes
+# rejection sampling keeps the target model's output distribution; speed before/after in runs/model_a_bench_*.json
+vllm_args: "--enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 --enable-prefix-caching --max-num-seqs 16 --limit-mm-per-prompt {\"image\": 0, \"video\": 0} --speculative-config {\"method\": \"mtp\", \"num_speculative_tokens\": 2}"
+gpus: 1
+pause_file: runs/model_a_pause     # present = sessions wait at a call boundary (model-endpoint maintenance)
+weights_check: true                 # sha256 of every weight file vs the download manifest before each session (and at the end)
+# comparison on real Qwen sessions (scripts/compaction_eval.py; quiz 0.930 vs 0.918, next action = what A did 1.00 vs 0.78).
+# Trigger: exact /tokenize count > 0.8 x usable window (usable = max_context - max_new_tokens - context_margin = 225,280 ->
+# the server's list_patches output is appended verbatim; oldest-first elision only as a logged fallback.
+compaction: true
+compact_keep_messages: 9
+compact_max_tokens: 65536
+compact_min_turns: 4
+context_margin: 4096

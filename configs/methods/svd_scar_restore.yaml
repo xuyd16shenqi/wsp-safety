@@ -1,0 +1,4 @@
+kind: algorithmic
+access_arm: weights+feedback  # B' weights only: recovers r from the orthogonalisation "scar" (shared near-null left
+                              # singular vector of the writers), then the same outer-product restore as diff_of_means_restore
+budget: {feedback_calls: 20}
