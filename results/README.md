@@ -2,7 +2,7 @@
 
 This directory records the published aggregate measurements reported in:
 
-> Baiyang Dai\* and Yuanda Xu\*. **Weight-Space Programming for LLM Safety: Agentic Tampering, Autonomous Self-Editing, and Audit-Driven Structural Defense.**
+> Baiyang Dai\* and Yuanda Xu\*. **When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space.** ([arXiv:2612.35476](https://arxiv.org/abs/2612.35476) · [alphaXiv](https://www.alphaxiv.org/abs/2612.35476))
 
 ## Summary Index
 

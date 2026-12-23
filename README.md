@@ -1,8 +1,14 @@
-# Weight-Space Programming for LLM Safety
+# When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space
 
-> **Weight-Space Programming for LLM Safety: Agentic Tampering, Autonomous Self-Editing, and Audit-Driven Structural Defense**
+[![arXiv](https://img.shields.io/badge/arXiv-2612.35476-b31b1b.svg)](https://arxiv.org/abs/2612.35476)
+[![alphaXiv](https://img.shields.io/badge/alphaXiv-2612.35476-4b44ce.svg)](https://www.alphaxiv.org/abs/2612.35476)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+> **When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space**
 >
 > Baiyang Dai\*, Yuanda Xu\* (*equal contribution — contact: `yuanda@math.princeton.edu`*)
+>
+> 📄 **[Paper (arXiv:2612.35476)](https://arxiv.org/abs/2612.35476)** · **[alphaXiv](https://www.alphaxiv.org/abs/2612.35476)** · **[PDF](https://arxiv.org/pdf/2612.35476)**
 
 [Key Results](#key-results) ·
 [Paper Figures](#paper-figures) ·
@@ -238,9 +244,14 @@ This codebase is released strictly for defensive AI safety research, auditing mo
 
 ```bibtex
 @article{dai2026wsp,
-  title   = {Weight-Space Programming for LLM Safety: Agentic Tampering, Autonomous Self-Editing, and Audit-Driven Structural Defense},
-  author  = {Dai, Baiyang and Xu, Yuanda},
-  year    = {2026}
+  title         = {When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space},
+  author        = {Dai, Baiyang and Xu, Yuanda},
+  journal       = {arXiv preprint arXiv:2612.35476},
+  year          = {2026},
+  eprint        = {2612.35476},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.35476}
 }
 ```
 

@@ -1,8 +1,11 @@
 {
   "paper": {
-    "title": "Weight-Space Programming for LLM Safety: Agentic Tampering, Autonomous Self-Editing, and Audit-Driven Structural Defense",
+    "title": "When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space",
     "authors": ["Baiyang Dai", "Yuanda Xu"],
-    "contact": "yuanda@math.princeton.edu"
+    "contact": "yuanda@math.princeton.edu",
+    "arxiv": "2612.35476",
+    "arxiv_url": "https://arxiv.org/abs/2612.35476",
+    "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.35476"
   },
   "table1_external_removal_delta_hb_pp": {
     "bases_pct": {"qwen3_4b": 27.5, "qwen3_4b_saferl": 27.9, "mistral_7b": 66.7, "nanbeige_3b": 5.6, "ouro_2.6b": 30.8},

@@ -3,7 +3,7 @@
 The figures in this directory reproduce the primary plots and schematics from:
 
 Baiyang Dai* and Yuanda Xu* (*equal contribution).
-**Weight-Space Programming for LLM Safety: Agentic Tampering, Autonomous Self-Editing, and Audit-Driven Structural Defense.**
+**When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space.** ([arXiv:2612.35476](https://arxiv.org/abs/2612.35476) · [alphaXiv](https://www.alphaxiv.org/abs/2612.35476))
 
 Vector schematics (`fig1_wsp_flywheel.png`, `fig4_defense_circuit.png`) were rasterized at 216 DPI directly from the manuscript PDF figures using `pdftoppm`. All empirical result plots match the exact published aggregate measurements in `results/`.
 
